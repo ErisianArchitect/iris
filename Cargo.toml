@@ -1,0 +1,30 @@
+
+[package]
+name = "iris"
+description = "A library for working with colors."
+authors = ["Ada F. <https://github.com/ErisianArchitect>"]
+repository = "https://github.com/iris"
+documentation = "https://docs.rs/iris"
+license = "MIT"
+version = "0.1.0-alpha"
+edition = "2024"
+
+[features]
+default = []
+ansi = []
+cli = ["ansi", "dep:ratatui", "dep:crossterm"]
+serde = ["dep:serde"]
+glam = ["dep:glam"]
+
+[[bin]]
+name = "iris"
+path = "./src/cli_main.rs"
+required-features = ["cli"]
+
+[dependencies]
+table-macro = "0.1.0"
+paste = "1.0.15"
+serde = { version = "1.0.228", features = ["derive"], optional = true }
+glam = { version = "0.33.0", optional = true }
+ratatui = { version = "0.30.0", optional = true }
+crossterm = { version = "0.29.0", optional = true }
