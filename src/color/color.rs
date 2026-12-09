@@ -298,6 +298,7 @@ pub struct HtmlColorRow {
     pub value: Rgb,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 enum NameFormat {
     Readable,
     Snake,
@@ -521,16 +522,16 @@ impl Rgb {
     #[cfg(feature = "ansi")]
     #[must_use]
     #[inline(always)]
-    pub const fn fg<T: Display>(self, value: T) -> Fg<T> {
-        Fg(value, self)
+    pub const fn fg<T: Display>(self, measured: bool, value: T) -> Fg<T> {
+        Fg(value, self, measured)
     }
 
     /// Converts a `Display` value into an ansi background text formatter.
     #[cfg(feature = "ansi")]
     #[must_use]
     #[inline(always)]
-    pub const fn bg<T: Display>(self, value: T) -> Bg<T> {
-        Bg(value, self)
+    pub const fn bg<T: Display>(self, measured: bool, value: T) -> Bg<T> {
+        Bg(value, self, measured)
     }
 
     #[must_use]

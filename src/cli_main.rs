@@ -51,10 +51,10 @@ impl<'a, const COLS: usize> TableBuilder<'a, COLS> {
             let is_even = i & 1 == 0;
             print!("{}", separator.trim_start());
             if is_even {
-                print!("{}", ansi::AnsiBgRgb(Rgb::gray(0)));
+                print!("{}", ansi::AnsiBgRgb(Rgb::gray(0), false));
             }
             print!("{:>03} ", i);
-            print!("{} ", row.color.fg("██"));
+            print!("{} ", row.color.fg(false, "██"));
             row.row.iter()
                 .copied()
                 .zip(lens.iter().copied())
@@ -97,9 +97,9 @@ fn main() {
                 ""
             };
             if name.is_empty() {
-                println!("{color} | #{}", color.to_hex().as_str());
+                println!("{}: {color} | #{}", color.bg(false, "  "), color.to_hex().as_str());
             } else {
-                println!("{color} | #{} | {}", color.to_hex().as_str(), name);
+                println!("{}: {color} | #{} | {}", color.bg(false, "  "), color.to_hex().as_str(), name);
             }
         } else {
             println!("<failure>");
