@@ -75,15 +75,45 @@ impl<'a, const COLS: usize> TableBuilder<'a, COLS> {
     }
 }
 
+const fn const_unwrap_opt<T: Copy>(opt: Option<T>) -> T {
+    let Some(value) = opt else {
+        panic!("None.");
+    };
+    value
+}
+
 fn main() {
-    let mut table = TableBuilder::new();
-    for row in iris::color::Rgb::HTML_COLOR_TABLE.iter() {
-        table.push(row.value, [
-            row.readable_name,
-            row.pascal_name,
-            row.lower_html_name,
-            row.hex_upper,
-        ]);
+    use iris::color::Rgb;
+    let mut line = String::with_capacity(256);
+    loop {
+        std::io::stdin().read_line(&mut line).unwrap();
+        if let Some(color) = Rgb::from_str(line.as_str().trim()) {
+            let name = 'name: {
+                for row in Rgb::HTML_COLOR_TABLE.iter() {
+                    if row.value == color {
+                        break 'name row.readable_name.as_str();
+                    }
+                }
+                ""
+            };
+            if name.is_empty() {
+                println!("{color} | #{}", color.to_hex().as_str());
+            } else {
+                println!("{color} | #{} | {}", color.to_hex().as_str(), name);
+            }
+        } else {
+            println!("<failure>");
+        }
+        line.clear();
     }
-    table.write(" ");
+    // let mut table = TableBuilder::new();
+    // for row in iris::color::Rgb::HTML_COLOR_TABLE.iter() {
+    //     table.push(row.value, [
+    //         row.readable_name.as_str(),
+    //         row.pascal_name.as_str(),
+    //         row.lower_html_name.as_str(),
+    //         row.hex_upper.as_str(),
+    //     ]);
+    // }
+    // table.write(" ");
 }
